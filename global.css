@@ -1,0 +1,19 @@
+:root{
+  --brand-blue: #0B67D0;
+  --brand-gold: #D4AF37;
+  --brand-white: #FFFFFF;
+}
+*{ box-sizing: border-box; }
+body{ margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: linear-gradient(180deg, var(--brand-white), #f7fbff); color: #0b1730; }
+.wrap{ max-width:1100px; margin:0 auto; padding:2rem; }
+.site-header{ background: var(--brand-blue); color: var(--brand-white); padding:1rem 0; }
+.site-header .wrap{ display:flex; align-items:center; justify-content:space-between; }
+.brand{ font-weight:700; color:var(--brand-white); text-decoration:none; }
+nav a{ margin-left:1rem; color:var(--brand-white); text-decoration:none; }
+.hero{ background: linear-gradient(90deg, rgba(11,103,208,0.07), rgba(212,175,55,0.03)); padding:3rem 0; }
+.posts{ display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; }
+.post-card{ background:#fff; padding:1rem; border-radius:12px; box-shadow:0 6px 18px rgba(11,103,208,0.06); }
+.btn-gold{ background:var(--brand-gold); color:#0b1730; padding:0.6rem 0.9rem; border-radius:8px; border:none; cursor:pointer; text-decoration:none; display:inline-block; }
+.auth-card{ max-width:480px; margin:2rem auto; padding:1.5rem; background:#fff; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+.site-footer{ background:#fff; border-top:1px solid #eee; padding:1rem 0; margin-top:4rem; }
+.error{ color:crimson; }

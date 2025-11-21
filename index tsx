@@ -1,0 +1,30 @@
+import { GetStaticProps } from 'next';
+import Layout from '../components/Layout';
+import { api } from '../lib/api';
+import PostCard from '../components/PostCard';
+
+export default function Home({ posts }: { posts: any[] }){
+  return (
+    <Layout>
+      <section className="hero">
+        <div className="wrap">
+          <h1>Welcome to DR WEB BLOG</h1>
+          <p>Blue, gold and white design, powered by WordPress + Next.js</p>
+        </div>
+      </section>
+
+      <section className="posts wrap">
+        {posts.map(p => <PostCard key={p.id} post={p} />)}
+      </section>
+    </Layout>
+  );
+}
+
+export const getStaticProps: GetStaticProps = async () => {
+  try{
+    const res = await api.get('/wp/v2/posts?per_page=10');
+    return { props: { posts: res.data }, revalidate: 60 };
+  }catch(e){
+    return { props: { posts: [] } };
+  }
+}
